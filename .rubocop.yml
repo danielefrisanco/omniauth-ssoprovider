@@ -1,0 +1,47 @@
+# frozen_string_literal: true
+
+require:
+  - rubocop-rspec
+
+AllCops:
+  TargetRubyVersion: 2.6
+  NewCops: enable
+  Exclude:
+    - 'bin/**/*'
+    - 'db/**/*'
+    - 'vendor/**/*'
+    - 'spec/fixtures/**/*'
+    - 'tmp/**/*'
+    - 'Rakefile' # Exclude if you want less strict Rakefile checks
+
+# --- Common Cops ---
+
+# Enforce the use of frozen_string_literal comment
+Style/FrozenStringLiteralComment:
+  Enabled: true
+
+# Use `foo.freeze` instead of `FOO = 'bar'.freeze`
+Style/MutableConstant:
+  Enabled: false
+
+# Max line length for consistency
+Layout/LineLength:
+  Max: 120
+
+# --- RSpec Cops ---
+
+# Relax block length rules for RSpec `describe` blocks
+RSpec/ExampleGroup:
+  Max: 6
+
+RSpec/MultipleExpectations:
+  Max: 3
+
+# Allow using `is_expected.to` when appropriate
+RSpec/MessageChain:
+  Enabled: false
+
+# Allow stubbing methods like `env` that are difficult to inject
+RSpec/UnspecifiedKeywordArgument:
+  Enabled: false
+
