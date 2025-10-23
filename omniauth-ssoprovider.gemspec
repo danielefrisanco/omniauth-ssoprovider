@@ -19,10 +19,11 @@ Gem::Specification.new do |spec|
   spec.metadata["changelog_uri"] = "#{spec.homepage}/CHANGELOG.md"
   spec.metadata["issue_tracker_uri"] = "#{spec.homepage}/issues"
 
-  # Specify which files should be added to the gem when it is released.
-  spec.files = Dir.chdir(__dir__) do
+  spec.files = Dir.chdir(File.expand_path(__dir__)) do
     `git ls-files -z`.split("\x0").reject do |f|
-      (f == __FILE__) || f.match(%r{^(test|spec|features)/})
+      # Exclude the gemspec itself, test directories, vendor/bundle, build packages (pkg),
+      # and development config files (starting with '.') or Gemfiles.
+      (f == __FILE__) || f.match(%r{^(test|spec|features|vendor|pkg)/|^\.|^Gemfile})
     end
   end
 
@@ -40,5 +41,4 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency "rspec", "~> 3.10"
   spec.add_development_dependency "webmock", "~> 3.0"
   spec.add_development_dependency "omniauth-test", "~> 0.0.11"
-
 end
