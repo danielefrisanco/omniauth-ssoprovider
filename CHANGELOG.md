@@ -23,6 +23,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 *   Placeholder for resolved bugs or issues.
     
 
+\[0.1.2\] - 2025-10-25
+----------------------
+### Changed
+
+* fix(deps): Bump required Ruby version to support 3.x
+  Updates `required_ruby_version` in the gemspec from `~> 2.6` to `">= 2.7.0", "< 4.0.0"`.
+  This crucial maintenance fix resolves environment conflicts, enabling the gem to be installed and used in modern Ruby environments (like 3.1.4) and the Rails 7.1 SecureSSOHub application.
+
 \[0.1.0\] - 2025-10-23
 ----------------------
 
