@@ -22,11 +22,6 @@ Metrics/BlockLength:
 Metrics/ClassLength:
   Max: 150
 
-# Would make rubygems.org refuse a `gem push` from an account without MFA. That
-# is the maintainer's decision, not the linter's.
-Gemspec/RequireMFA:
-  Enabled: false
-
 # The file Bundler requires is named after the gem, with a dash.
 Naming/FileName:
   Exclude:

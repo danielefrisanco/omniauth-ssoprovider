@@ -45,6 +45,13 @@ RSpec.describe OmniAuth::SSOProvider do
         .and include('lib/omniauth-ssoprovider.rb', 'lib/omniauth/strategies/ssoprovider.rb')
     end
 
+    it 'links to its issues and requires MFA to be published' do
+      expect(gemspec.metadata).to include(
+        'bug_tracker_uri' => 'https://github.com/danielefrisanco/omniauth-ssoprovider/issues',
+        'rubygems_mfa_required' => 'true'
+      )
+    end
+
     it 'supports Ruby 3.1 and later, including 4' do
       supported = %w[3.0.7 3.1.0 3.4.0 4.0.0].select do |version|
         gemspec.required_ruby_version.satisfied_by?(Gem::Version.new(version))
