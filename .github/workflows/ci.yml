@@ -18,6 +18,9 @@ jobs:
       fail-fast: false
       matrix:
         ruby: ['3.1', '3.2', '3.3', '3.4', '4.0']
+        # Empty: the latest. Without this key, GitHub would add the jwt below to
+        # the Ruby 3.1 job instead of making it a job of its own.
+        jwt: ['']
         include:
           # The oldest jwt the gemspec allows.
           - ruby: '3.1'
