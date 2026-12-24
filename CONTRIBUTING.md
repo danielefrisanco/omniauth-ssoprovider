@@ -12,19 +12,19 @@ The contribution flow generally follows the **Fork and Pull Request** model.
 
 1.  **Fork** the repository on GitHub.
     
-2.  git clone git@github.com:/omniauth-ssoprovider.gitcd omniauth-ssoprovider
+2.  `git clone` your fork and `cd omniauth-ssoprovider`
     
-3.  git checkout -b your-feature-branch
+3.  `git checkout -b your-feature-branch`
     
 4.  **Make your changes.** Be sure to follow the **Coding Standards** below.
     
 5.  **Write Tests.** All new features or bug fixes must be accompanied by corresponding tests. The project uses **RSpec**.
     
-6.  bundle installbundle exec rspec
+6.  `bundle install`, then `bundle exec rake`, which runs the specs and RuboCop. CI does the same on every supported Ruby version.
     
-7.  git commit -m "feat: Add support for custom callback path"
+7.  `git commit -m "feat: Add support for custom callback path"`
     
-8.  git push origin your-feature-branch
+8.  `git push origin your-feature-branch`
     
 9.  **Open a Pull Request (PR)** against the main branch of the original omniauth-ssoprovider repository. Provide a clear description of your changes and why they are needed.
     
@@ -36,11 +36,11 @@ To maintain consistency and readability across the project, please adhere to the
 
 ### Ruby & Gem Specifics
 
-*   **Ruby Style:** Follow standard Ruby conventions and use the [**RuboCop**](https://docs.rubocop.org/) configuration provided in the repository. Running tests will usually check this automatically.
+*   **Ruby Style:** Follow standard Ruby conventions and use the [**RuboCop**](https://docs.rubocop.org/) configuration provided in the repository. `bundle exec rake` checks it.
     
 *   **OmniAuth Conventions:** Ensure the strategy adheres to the established OmniAuth pattern, particularly how the uid, info hash, and credentials are formatted and returned.
     
-*   **Dependencies:** Only introduce new dependencies if absolutely necessary. If you do, update the \*.gemspec file and ensure the dependencies are well-maintained.
+*   **Dependencies:** Only introduce new dependencies if absolutely necessary. If you do, update the gemspec and ensure the dependencies are well-maintained.
     
 
 ### Documentation
