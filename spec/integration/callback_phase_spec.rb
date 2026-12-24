@@ -334,10 +334,16 @@ RSpec.describe 'The callback' do
       expect(a_request(:get, ClientApp::API_USER_INFO_URL)).not_to have_been_made
     end
 
-    it 'does not claim to know the roles or whether the email is verified' do
+    it 'knows whether the email is verified' do
+      sign_in(hub)
+
+      expect(auth.extra.email_verified).to be(true)
+    end
+
+    it 'does not claim to know the roles' do
       sign_in(FakeHub.new(admin: true))
 
-      expect(auth.extra.keys).not_to include('roles', 'email_verified')
+      expect(auth.extra).not_to have_key('roles')
     end
 
     it 'still makes the request when there is no id_token' do
