@@ -45,7 +45,7 @@ class FakeHub
     now = Time.now.to_i
     payload = {
       iss: ISSUER, sub: SUB, aud: CLIENT_ID, nonce: nonce, auth_time: now, at_hash: 'at-hash',
-      iat: now, exp: now + 600, **personal_claims.slice(:name, :email), **claims
+      iat: now, exp: now + 600, **personal_claims, **claims
     }
     encode(payload.compact, key: key, kid: kid)
   end

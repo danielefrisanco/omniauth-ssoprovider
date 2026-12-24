@@ -127,7 +127,7 @@ provider :ssoprovider, ENV.fetch('SSO_CLIENT_ID'), ENV.fetch('SSO_CLIENT_SECRET'
 
 ### Without the userinfo request
 
-With `userinfo: false` the user comes from the verified id_token, without a request to `user_info_url`. The hub's id_token says less than its userinfo document: it has no roles and no `email_verified`, so `extra` does not have those keys.
+With `userinfo: false` the user comes from the verified id_token, without a request to `user_info_url`. The hub's id_token has everything its userinfo document has except the roles, so `extra` has no `roles` key.
 
 If the server sends no id_token, because `openid` is not among the scopes, the request is made anyway.
 

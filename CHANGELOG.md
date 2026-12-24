@@ -48,6 +48,7 @@ Your application can delete:
 
 *   `require: 'omniauth/strategies/ssoprovider'` in the Gemfile (it still works), and `gem 'omniauth-oauth2'` if only this strategy used it;
 *   mounting by class: `provider OmniAuth::Strategies::SSOProvider, ...` becomes `provider :ssoprovider, ...`;
+*   `strategy_class: OmniAuth::Strategies::SSOProvider` in a Devise configuration;
 *   `pkce: true`;
 *   `scope: 'openid profile email'`;
 *   `authorize_params: { resource: "#{site}/api" }`.
