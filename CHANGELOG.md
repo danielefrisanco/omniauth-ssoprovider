@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+\[0.2.1\] - 2026-12-24
+----------------------
+
+The code is the same as in 0.2.0; only the gem's metadata changes.
+
+### Fixed
+
+*   The gem's page on rubygems.org links to its issues.
+
+### Security
+
+*   Publishing a version of the gem requires multi-factor authentication.
+
 \[0.2.0\] - 2026-12-24
 ----------------------
 
@@ -36,12 +49,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 *   A public client (no secret, or an empty one) sends its `client_id` in the body of the token request. Before, it sent an HTTP Basic header with an empty password, which the hub refuses.
 *   The token request has the same `redirect_uri` as the authorization request, without the `code` and `state` of the callback (by `omniauth-oauth2` 1.10.2).
 *   The gem no longer contains the packages of its earlier versions.
-*   The gem's page on rubygems.org links to its issues.
 
 ### Security
 
 *   The raised versions keep out known vulnerabilities: OAuth logins leaking across redirects in `oauth2` before 2.1.0 (GHSA-h4fh-g8xf-8255, critical), and in `omniauth` host-header injection before 2.2.0 (CVE-2026-63183) and slow auth hashes before 2.4.3 (GHSA-hrv3-7rwv-g99h).
-*   Publishing a version of the gem requires multi-factor authentication.
 *   The README shows `OmniAuth.config.allowed_hosts`. Set it, or `full_host`: a forged `Host` header otherwise ends up in the callback URL.
 
 ### Upgrading from 0.1.2
