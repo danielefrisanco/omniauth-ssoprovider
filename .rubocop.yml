@@ -1,47 +1,57 @@
-# frozen_string_literal: true
-
-require:
+plugins:
+  - rubocop-rake
   - rubocop-rspec
 
 AllCops:
-  TargetRubyVersion: 2.6
+  TargetRubyVersion: 3.1
   NewCops: enable
   Exclude:
-    - 'bin/**/*'
-    - 'db/**/*'
-    - 'vendor/**/*'
-    - 'spec/fixtures/**/*'
+    - 'pkg/**/*'
     - 'tmp/**/*'
-    - 'Rakefile' # Exclude if you want less strict Rakefile checks
+    - 'vendor/**/*'
 
-# --- Common Cops ---
-
-# Enforce the use of frozen_string_literal comment
-Style/FrozenStringLiteralComment:
-  Enabled: true
-
-# Use `foo.freeze` instead of `FOO = 'bar'.freeze`
-Style/MutableConstant:
-  Enabled: false
-
-# Max line length for consistency
 Layout/LineLength:
   Max: 120
 
-# --- RSpec Cops ---
+# The specs are long blocks by nature.
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+    - '*.gemspec'
 
-# Relax block length rules for RSpec `describe` blocks
-RSpec/ExampleGroup:
-  Max: 6
+Metrics/ClassLength:
+  Max: 150
+
+# Would make rubygems.org refuse a `gem push` from an account without MFA. That
+# is the maintainer's decision, not the linter's.
+Gemspec/RequireMFA:
+  Enabled: false
+
+# The file Bundler requires is named after the gem, with a dash.
+Naming/FileName:
+  Exclude:
+    - 'lib/omniauth-ssoprovider.rb'
+
+# JwksCache#fetch is not Hash#fetch: it has no default argument.
+Style/RedundantFetchBlock:
+  Exclude:
+    - 'spec/omniauth/ssoprovider/jwks_cache_spec.rb'
+
+# spec/integration describes the flow of a sign-in, not a class.
+RSpec/DescribeClass:
+  Exclude:
+    - 'spec/integration/**/*'
+
+RSpec/SpecFilePathFormat:
+  CustomTransform:
+    OmniAuth: omniauth
+    SSOProvider: ssoprovider
+
+RSpec/ExampleLength:
+  Max: 12
 
 RSpec/MultipleExpectations:
   Max: 3
 
-# Allow using `is_expected.to` when appropriate
-RSpec/MessageChain:
-  Enabled: false
-
-# Allow stubbing methods like `env` that are difficult to inject
-RSpec/UnspecifiedKeywordArgument:
-  Enabled: false
-
+RSpec/NestedGroups:
+  Max: 4

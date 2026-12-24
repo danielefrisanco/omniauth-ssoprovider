@@ -1,48 +1,46 @@
-name: OmniAuth Strategy CI
+name: CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
   pull_request:
-    branches: [ "main" ]
-  # Allows manual runs
+    branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  build-and-test:
-    # Use standard Ubuntu runner
+  spec:
+    name: Ruby ${{ matrix.ruby }}${{ matrix.jwt && format(', jwt {0}', matrix.jwt) }}
     runs-on: ubuntu-latest
-
-    # Test against multiple common Ruby versions
     strategy:
+      fail-fast: false
       matrix:
-        ruby-version: [ '3.1', '3.2', '3.3' ]
-
+        ruby: ['3.1', '3.2', '3.3', '3.4', '4.0']
+        include:
+          # The oldest jwt the gemspec allows.
+          - ruby: '3.1'
+            jwt: '2.8.0'
+    env:
+      BUNDLE_WITHOUT: lint
+      JWT_VERSION: ${{ matrix.jwt }}
     steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - run: bundle exec rspec
+      - run: gem build omniauth-ssoprovider.gemspec --strict
 
-    - name: Set up Ruby ${{ matrix.ruby-version }}
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: ${{ matrix.ruby-version }}
-        # Cache gems to speed up subsequent runs
-        bundler-cache: true
-
-    - name: Install Dependencies
-      # Uses bundler-cache above, so we just check for errors
-      run: bundle check || bundle install
-
-    - name: Run Tests (RSpec/Minitest)
-      # Assuming your OmniAuth strategy uses RSpec or Minitest, typically run via Rake
-      run: bundle exec rake spec
-      # If you use a different command, replace 'bundle exec rake spec' with it (e.g., 'bundle exec rspec')
-      env:
-        # Define necessary environment variables for test execution, like mock API credentials
-        # Replace these placeholders with actual test variables if your tests need them.
-        OMNIAUTH_TEST_CLIENT_ID: ${{ secrets.OMNIAUTH_TEST_CLIENT_ID }}
-        OMNIAUTH_TEST_CLIENT_SECRET: ${{ secrets.OMNIAUTH_TEST_CLIENT_SECRET }}
-
-    - name: Check Gem Specification
-      # Ensures the .gemspec file is valid and the gem can be packaged
-      run: gem build *.gemspec
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - run: bundle exec rubocop
+      - run: bundle exec bundle-audit check --update
